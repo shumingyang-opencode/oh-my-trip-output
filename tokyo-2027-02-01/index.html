@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>東京親子行程互動流程圖 2027/02/01–02/06</title>
+<style>
+:root{--bg:#eef2f7;--card:#fff;--ink:#16202e;--muted:#667085;--line:#dbe3ee;--blue:#2563eb;--cyan:#0ea5e9;--amber:#d97706;--green:#16a34a;--violet:#7c3aed}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:radial-gradient(1200px 500px at 20% -10%,#dbeafe,transparent),var(--bg);color:var(--ink)}
+/* ===== top chapter bar ===== */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(15,28,46,.92);backdrop-filter:blur(8px);color:#fff;box-shadow:0 6px 18px rgba(15,23,42,.18)}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:800;white-space:nowrap}
+.brand small{font-weight:400;opacity:.75;margin-left:6px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:#cbd5e1;text-decoration:none;font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid transparent;transition:.15s}
+nav a:hover{color:#fff;border-color:rgba(255,255,255,.35)}
+nav a.active{background:#fff;color:#0f1c2e;font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 60px}
+header.hero{color:#fff;background:linear-gradient(135deg,#1e40af,#0ea5e9 60%,#06b6d4);border-radius:20px;padding:24px 28px;box-shadow:0 12px 30px rgba(37,99,235,.25)}
+header.hero h1{margin:0 0 6px;font-size:28px}
+header.hero p{margin:0;opacity:.94}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px;box-shadow:0 8px 24px rgba(15,23,42,.05);scroll-margin-top:74px}
+.panel h2{margin:0 0 4px;font-size:20px}
+.panel h2 .no{color:var(--blue)}
+.hint{color:var(--muted);font-size:13px;margin:0 0 10px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0 4px}
+button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;transition:.15s;font-family:inherit}
+button:hover{transform:translateY(-1px);border-color:var(--blue);color:var(--blue)}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+button.primary:hover{color:#fff;background:#1d4ed8}
+.daybtns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
+.daybtns button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.progress{height:8px;background:#e5edf5;border-radius:99px;overflow:hidden;margin:12px 0 2px}
+.progress i{display:block;height:100%;width:16.6%;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .5s ease}
+svg{width:100%;height:auto;display:block}
+.node{cursor:pointer}
+.node rect{transition:.25s}
+.node:hover rect{filter:brightness(1.06)}
+.node.active rect{stroke-width:4}
+@keyframes dashmove{to{stroke-dashoffset:-28}}
+.flowline{stroke-dasharray:7 7;animation:dashmove 1.1s linear infinite}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-top:16px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+.detail h3{margin:0 0 2px;font-size:21px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{font-size:12px;border-radius:999px;padding:3px 10px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.chip.walk{background:#fff7ed;color:#9a3412;border-color:#fed7aa}
+.meter{height:10px;background:#edf1f6;border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#eab308,#f97316);transition:width .5s}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f0f6ff;color:#1e3a8a;white-space:nowrap}
+.barrow{display:grid;grid-template-columns:130px 1fr 120px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px;cursor:pointer}
+.bar{height:16px;background:#e8eff7;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width 1s ease}
+.barrow:hover .amt{color:var(--blue);font-weight:700}
+pre{background:#0f1c2e;color:#dbeafe;border-radius:12px;padding:14px;overflow:auto;font-size:13px;line-height:1.65}
+.foot{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}
+.kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;background:#fff;font-size:12px}
+/* ===== daily flow ===== */
+.dayhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dayhead h2{margin:0}
+.dayhead .date{color:var(--muted);font-size:14px}
+.flow{display:flex;align-items:stretch;gap:0;margin-top:16px;overflow-x:auto;padding:6px 2px 12px}
+.step{flex:1 0 150px;max-width:190px;border:2px solid var(--line);border-radius:14px;padding:12px 12px 10px;background:#fbfdff;cursor:pointer;transition:.18s;position:relative}
+.step:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(15,23,42,.10)}
+.step.active{border-color:var(--dc,#2563eb);background:#fff;box-shadow:0 10px 22px rgba(15,23,42,.14)}
+.step .time{font-size:12px;font-weight:800;color:var(--dc,#2563eb);letter-spacing:.4px}
+.step .t{font-size:15px;font-weight:700;margin:3px 0 2px;line-height:1.35}
+.step .where{font-size:12.5px;color:#475467;line-height:1.45}
+.step .dur{display:inline-block;margin-top:7px;font-size:11.5px;background:#eef4ff;color:#1e40af;border-radius:999px;padding:2px 9px}
+.step.food{border-style:dashed}
+.step.food .dur{background:#fff7ed;color:#9a3412}
+.step .ic{position:absolute;top:-11px;right:10px;font-size:15px;background:#fff;border:1px solid var(--line);border-radius:999px;width:26px;height:26px;display:flex;align-items:center;justify-content:center}
+.conn{flex:0 0 74px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:74px}
+.conn .lbl{font-size:11px;color:#475467;text-align:center;line-height:1.35;padding:0 2px}
+.conn .arr{font-size:20px;color:#93b8f5;line-height:1;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(-2px)}50%{transform:translateX(3px)}}
+@media(max-width:700px){.flow{flex-direction:column;overflow:visible}.step{max-width:none;flex:none}.conn{flex-direction:row;flex:none;height:44px}.conn .arr{transform:rotate(90deg);animation:nudge2 1.4s ease-in-out infinite}@keyframes nudge2{0%,100%{transform:rotate(90deg) translateX(-2px)}50%{transform:rotate(90deg) translateX(3px)}}}
+.stepdetail{border:1px solid var(--line);border-left:5px solid var(--dc,#2563eb);border-radius:12px;background:#fbfdff;padding:12px 16px;font-size:14px;margin-top:4px}
+.alt{margin-top:12px;border:1px dashed #7dd3fc;background:#f0f9ff;border-radius:12px;padding:12px 16px;font-size:13.5px}
+.alt b{color:#0369a1}
+@media print{.topbar,.controls,.daybtns,button{display:none!important}.panel{box-shadow:none;break-inside:avoid}.flow{overflow:visible;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">東京行程<small>2027/02/01–02/06</small></div>
+    <nav id="chapNav">
+      <a href="#overview" class="active">六天總覽</a><a href="#mapSec">地圖</a>
+      <a href="#day1">D1 抵達</a><a href="#day2">D2 芭蕾</a><a href="#day3">D3 上野</a>
+      <a href="#day4">D4 Outlet</a><a href="#day5">D5 teamLab</a><a href="#day6">D6 回國</a>
+      <a href="#budgetSec">預算</a><a href="#todoSec">待辦</a><a href="#appendixSec">附錄</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+<header class="hero">
+  <h1>東京親子行程 · 互動流程圖</h1>
+  <p>6天5晚｜2成人＋兒童 9歲、7歲｜以淺草橋為據點｜總預算目標 NT$180,000 內</p>
+  <div class="badges">
+    <span class="badge">✈ JL096 09:10 松山→羽田</span><span class="badge">✈ JL099 18:05 羽田→21:00 松山</span>
+    <span class="badge">🏨 MYSTAYS Premier 濱松町</span><span class="badge">🚃 全程 SUGOCA</span><span class="badge">🩰 採買：Chacott 代官山＋YUMIKO 澀谷</span><span class="badge">👟 鞋款於 Chacott 店內現場選</span>
+  </div>
+</header>
+
+<!-- ============ CHAPTER: OVERVIEW ============ -->
+<section class="panel" id="overview">
+  <h2><span class="no">00</span> 六天總覽流程圖</h2>
+  <p class="hint">點節點看當天重點；按 <span class="kbd">←</span> <span class="kbd">→</span> 切換；或直接往下捲看每一天的詳細流程圖（章節在最上方標題列）。</p>
+  <svg id="flowSvg" viewBox="0 0 960 560" role="img" aria-label="六天行程總覽流程圖">
+    <path class="flowline" d="M210 92 H750" fill="none" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/>
+    <path class="flowline" d="M750 92 V222" fill="none" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/>
+    <path class="flowline" d="M750 222 H210" fill="none" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/>
+    <path class="flowline" d="M210 222 V352" fill="none" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/>
+    <path class="flowline" d="M210 352 H750" fill="none" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/>
+    <circle id="dot" class="pulse" r="10" fill="#f59e0b" stroke="#fff" stroke-width="3" cx="120" cy="92"/>
+    <g id="nodes"></g>
+    <text x="480" y="540" text-anchor="middle" font-size="14" fill="#667085">起點：松山機場 ─────────────── 終點：松山機場（2/6 21:00）</text>
+  </svg>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="controls">
+    <button id="prevBtn">← 前一天</button>
+    <button id="playBtn" class="primary">▶ 自動播放流程</button>
+    <button id="nextBtn">下一天 →</button>
+    <button id="resetBtn">重播</button>
+    <span id="playState" class="hint" style="margin:0"></span>
+  </div>
+  <div class="daybtns" id="dayBtns"></div>
+  <div class="layout">
+    <div class="detail panel" id="detail" style="margin-top:0" aria-live="polite"></div>
+    <div class="panel" style="margin-top:0">
+      <h3 style="margin:0 0 8px">日期檢核</h3>
+      <table>
+        <tr><th>項目</th><th>結果</th></tr>
+        <tr><td>動物園／科博（週一休館）</td><td>排週三 2/3 ✓</td></tr>
+        <tr><td>新宿御苑（週一休園）</td><td>排週六 2/6 ✓</td></tr>
+        <tr><td>teamLab（2/4休館）</td><td>2/4 改 Outlet、2/5 去 teamLab ✓</td></tr>
+        <tr><td>Outlet（年休 2/25）</td><td>2/4 正常營業 ✓</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER: MAP ============ -->
+<section class="panel" id="mapSec">
+  <h2><span class="no">00.5</span> Google 地圖</h2>
+  <p class="hint">點上方地點切換顯示位置；「縮小畫面」會同時降低高度並拉遠地圖比例尺（手機上建議用小畫面）。地圖需連網載入，離線時只顯示文字說明。</p>
+  <div class="controls" id="mapChips" style="margin-top:4px">
+    <button data-q="HOTEL MYSTAYS Premier Hamamatsucho" data-label="飯店 MYSTAYS Premier 濱松町">🏨 飯店</button>
+    <button data-q="チャコット代官山本店" data-label="Chacott 代官山本店">🩰 Chacott</button>
+    <button data-q="YUMIKO Shibuya Boutique" data-label="YUMIKO 澀谷店">👗 YUMIKO</button>
+    <button data-q="東京都庁" data-label="東京都廳展望台">🌇 都廳</button>
+    <button data-q="上野動物園" data-label="上野動物園">🦁 上野動物園</button>
+    <button data-q="御殿場プレミアム・アウトレット" data-label="御殿場 Premium Outlets">🛍 Outlet</button>
+    <button data-q="teamLab Planets TOKYO" data-label="teamLab Planets 豐洲">✨ teamLab</button>
+    <button data-q="新宿御苑" data-label="新宿御苑">🌸 新宿御苑</button>
+    <button data-q="羽田空港第3ターミナル" data-label="羽田機場 T3">✈ 羽田 T3</button>
+  </div>
+  <div class="controls" style="margin-top:2px">
+    <span class="hint" style="margin:0">畫面：</span>
+    <button onclick="setMapSize(260,13,this)">縮小</button>
+    <button onclick="setMapSize(420,14,this)" class="primary">中</button>
+    <button onclick="setMapSize(620,15,this)">放大</button>
+    <a id="mapOpen" href="https://www.google.com/maps/search/?api=1&query=HOTEL+MYSTAYS+Premier+Hamamatsucho" target="_blank" rel="noopener" style="font-size:14px">在 Google 地圖開啟 ↗</a>
+  </div>
+  <p id="mapLabel" style="font-weight:700;margin:8px 0 6px">🏨 飯店 MYSTAYS Premier 濱松町</p>
+  <div id="mapWrap" style="border:1px solid var(--line);border-radius:14px;overflow:hidden;height:420px;resize:vertical;min-height:180px;max-height:760px">
+    <iframe id="gmap" title="Google 地圖" src="https://www.google.com/maps?q=HOTEL%20MYSTAYS%20Premier%20Hamamatsucho&t=&z=14&ie=UTF8&iwloc=&output=embed" style="width:100%;height:100%;border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>
+  <p class="hint" style="margin-top:8px">小技巧：地圖右下角可拖拉改變大小（限桌面）；手機上用「縮小」按鈕即可。小畫面時比例尺拉遠（z=13），可同時看到車站與周邊。MYSTAYS Premier 濱松町在 JR濱松町北口步行5分、大門站步行5分，往羽田可搭單軌或都營淺草線。</p>
+</section>
+<script>
+let mapZ = 14, mapQ = 'HOTEL MYSTAYS Premier Hamamatsucho';
+function refreshMap(){
+  const src = 'https://www.google.com/maps?q=' + encodeURIComponent(mapQ) + '&t=&z=' + mapZ + '&ie=UTF8&iwloc=&output=embed';
+  document.getElementById('gmap').src = src;
+  document.getElementById('mapOpen').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapQ);
+}
+function setMapSize(h, z, btn){
+  document.getElementById('mapWrap').style.height = h + 'px';
+  mapZ = z; refreshMap();
+  btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('primary'));
+  btn.classList.add('primary');
+}
+document.querySelectorAll('#mapChips button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    mapQ = b.dataset.q;
+    document.getElementById('mapLabel').textContent = b.dataset.label;
+    document.querySelectorAll('#mapChips button').forEach(x=>x.classList.remove('primary'));
+    b.classList.add('primary');
+    refreshMap();
+  });
+});
+document.querySelector('#mapChips button').classList.add('primary');
+</script>
+
+<!-- daily flow sections injected by JS -->
+<div id="dailySections"></div>
+
+<!-- ============ CHAPTER: BUDGET ============ -->
+<section class="panel" id="budgetSec">
+  <h2><span class="no">07</span> 四人預算概算</h2>
+  <p class="hint">點任一列看說明。固定支出約 NT$150,000–160,500，購物預算約 NT$20,000–34,000。</p>
+  <div id="budget"></div>
+  <p id="budgetNote" class="hint" style="margin-top:10px"></p>
+</section>
+
+<!-- ============ CHAPTER: TODO ============ -->
+<section class="panel" id="todoSec">
+  <h2><span class="no">08</span> 訂房備註與預約待辦</h2>
+  <h3 style="margin:8px 0">MYSTAYS Premier 訂房條件摘要（楽天查證）</h3>
+  <p class="hint">Renovated Deluxe Twin（禁煙、28.5㎡、床幅140cm×2）：早鳥28素泊まり ¥154,400（27日前起100%取消費）／連泊ECO ¥168,000（清掃精簡）。小學生以下添い寝無料（每床1名、不另加寝具）。另付住宿稅約 ¥2,000–4,000。Booking.com 同日期售罄、楽天有房。</p>
+  <h3 style="margin:14px 0 6px">預約待辦</h3>
+  <ul>
+    <li>全家 JMB 註冊 → 訂票填會員號</li>
+    <li>MYSTAYS Premier 訂房（楽天；航班鎖定後再下早鳥不可退方案，ECO取消條件結帳頁覆核）</li>
+    <li>Chacott 鞋款店內現場選；若買 Pointe 建議先上官網預約 fitting 時段，YUMIKO 買現貨或訂製現場決定</li>
+    <li>teamLab 時段票（建議儘早訂 2/5 上午）</li>
+    <li>御殿場 JR 巴士（約1個月前開放）</li>
+    <li>SUGOCA 儲值檢查；出發前1個月覆查場館時間與票價</li>
+  </ul>
+</section>
+
+<!-- ============ APPENDIX ============ -->
+<section class="panel" id="appendixSec">
+  <h2><span class="no">09</span> 附錄：Chacott 與 YUMIKO 在日本的分店分佈</h2>
+  <p class="hint">全日本只有東京澀谷/代官山一區兩家同時有實體店，本趟 D2 安排即為唯一的組合。</p>
+  <table>
+    <tr><th>品牌</th><th>日本實體店分佈</th></tr>
+    <tr><td><b>YUMIKO（ユミコ）</b></td><td>直營ブティック<b>只有東京澀谷1間</b>（神南1-20-6 公園通りビル5F）。海外：紐約、柏林、巴黎、首爾</td></tr>
+    <tr><td><b>Chacott</b></td><td>全國多間：東京（代官山本店、新宿、池袋、吉祥寺、二子玉川、銀座インズ、町田）、横濱、船橋、柏、大宮、札幌、仙台、金沢、名古屋、京都、大阪（心齋橋・梅田）、神戸、西宮、廣島、福岡（博多阪急）</td></tr>
+    <tr><td>兩家同時存在</td><td>✅ <b>僅東京澀谷/代官山</b>；其他城市僅 Chacott（YUMIKO 品牌在部分芭蕾用品店有代理，如 ETOILE 兩国/練馬店，非直營ブティック）</td></tr>
+  </table>
+  <p class="hint" style="margin-top:10px">以後到其他城市只能單獨找 Chacott 分店；YUMIKO 需回東京澀谷店或上官網訂製（客製約2–3個月）。</p>
+</section>
+
+<p class="foot">初始版 v1｜鞋款於 Chacott 店內現場選，YUMIKO 現貨/訂製現場決定</p>
+</div>
+
+<script>
+/* ================= DATA ================= */
+const DAYS=[
+ {id:'D1',date:'2/01（一）',title:'抵達＋都廳夜景',color:'#2563eb',x:120,y:92,load:15,loadTxt:'步行量：低',transport:'單軌電車濱松町約20分',
+  summary:'JL096松山→羽田 → 單軌/淺草線到濱松町 → check-in → 都廳南展望室（可選）→ 新宿南口晚餐',
+  steps:[
+   {t:'09:10',title:'松山起飛',where:'松山機場 TSA',dur:'飛行 3h50m',ic:'🛫',via:'',detail:'JL096 09:10 起飛，13:00 抵羽田 T3（787-8）。建議07:30前到機場，早餐在機場簡單解決。'},
+   {t:'13:00',title:'抵達羽田',where:'羽田機場 T3',dur:'出關約45分',ic:'🛄',via:'入境審查＋領行李',detail:'出關領行李約45分鐘，記得先在京急站用現金幫四張 SUGOCA 儲值（成人¥5,000 / 兒童¥3,000 起）。'},
+   {t:'14:00',title:'前往濱松町',where:'單軌電車／都營淺草線',dur:'車程約20–25分',ic:'🚃',via:'單軌電車濱松町站 或 京急→淺草線大門站',detail:'單軌電車濱松町站步行5分到飯店；或京急轉都營淺草線到大門站步行5分。進出各刷一次 SUGOCA。'},
+   {t:'15:00',title:'飯店 check-in',where:'MYSTAYS Premier 濱松町',dur:'約30分',ic:'🏨',via:'濱松町站步行5分',detail:'放行李、休息一下再出發。房型 Renovated Deluxe Twin（床幅140cm×2、禁煙），小孩與大人同床免費。'},
+   {t:'17:00',title:'都廳展望台',where:'東京都廳 南展望室45樓',dur:'參觀約60分（含排隊）',ic:'🌇',via:'JR總武線→秋葉原轉山手線 約35分',detail:'免費、週一開放到22:00（21:30截止入場），排隊約20–30分。冬季日落約17:15，抓好時間看日落轉夜景。※可選，累了就取消',food:false},
+   {t:'18:30',title:'新宿晚餐',where:'NEWoMan GARDEN HOUSE',dur:'約60分',ic:'🍽',via:'步行約10分（南口動線）',detail:'就在新宿南口一帶吃晚餐，不走東口方向。吃完直接搭JR回濱松町休息。',food:true},
+  ]},
+ {id:'D2',date:'2/02（二）',title:'芭蕾採買日（全家同行）',color:'#7c3aed',x:750,y:92,load:50,loadTxt:'步行量：中（店內試穿為主）',transport:'飯店→代官山→澀谷',
+  summary:'全家一起出發 → Chacott代官山（鞋＋舞衣）→ 代官山午餐 → YUMIKO澀谷（leotard）→ 回飯店休息',
+  steps:[
+   {t:'10:15',title:'全家出發',where:'飯店 → 代官山',dur:'車程約40分',ic:'🚶',via:'JR山手線→澀谷→東橫線',detail:'太太第一次到東京，全程同行、不單獨移動。同一路線一起走、一起到。早餐在飯店吃飽再出發。'},
+   {t:'11:00',title:'Chacott 試穿採買',where:'Chacott 代官山本店 2F/3F',dur:'約2小時',ic:'🩰',via:'代官山站步行5分',detail:'11:00–19:00營業。鞋款直接在店內現場看現場選；若買 Pointe，fitting 需官網預約（一人一日一格，建議先卡一個時段），軟鞋可現場直接選。舞衣裙子一起在此挑。爸爸帶小孩在同棟 B1 咖啡 COTEAU. 或代官山 T-SITE 等候。'},
+   {t:'13:00',title:'代官山午餐',where:'代官山一帶',dur:'約45–60分',ic:'🍔',via:'步行約5分',detail:'GRILL BURGER CLUB SASA（有兒童餐）或 GARDEN HOUSE CRAFTS 輕食。吃完再移動到澀谷，避開午餐尖峰尾段。',food:true},
+   {t:'14:30',title:'YUMIKO 澀谷店',where:'神南1-20-6 公園通りビル5F',dur:'約1.5–2小時',ic:'👗',via:'代官山→澀谷東橫線1站＋步行約8分',detail:'YUMIKO（ユミコ）東京ブティック，週二營業（時間以官網為準，部分資訊顯示週二12:00開）。以現貨 RTW leotard 試穿採買為主；客製款製作約2–3個月，旅行當下拿不到，只能現場諮詢訂製（需確認能否寄回台灣）。試穿有件數限制，建議先選款再進試衣間。'},
+   {t:'16:30',title:'回飯店休息',where:'澀谷 → 濱松町飯店',dur:'車程約30分',ic:'🏨',via:'JR山手線直達濱松町',detail:'兩家店採買結束回飯店，晚餐視體力在飯店附近簡單吃或便利商店補給，不再加排景點。',food:true},
+  ]},
+ {id:'D3',date:'2/03（三）',title:'上野日',color:'#16a34a',x:750,y:222,load:90,loadTxt:'步行量：最高（約5–6公里）',transport:'JR總武線2站',
+  summary:'上野動物園（東園重點）→ 園內午餐休息 → 國立科學博物館精選區 → 阿美橫町晚餐採買',
+  steps:[
+   {t:'09:00',title:'飯店出發',where:'濱松町 → 上野',dur:'車程約20分',ic:'🚃',via:'JR山手線→上野',detail:'搭到上野站，步行進入上野公園，往動物園正門走。'},
+   {t:'09:30',title:'上野動物園',where:'東園重點區',dur:'約2.5–3小時',ic:'🦁',via:'上野公園內步行',detail:'9:30開園（大人¥600、小學生以下免費，16:00停售）。只走東園明星動物區，不硬走西園全區，控制步行量。'},
+   {t:'12:30',title:'園內午餐',where:'さるやまキッチン',dur:'約45分（坐下休息）',ic:'🍱',via:'園內步行',detail:'東園的室內用餐區，不用出園來回走，坐下補充體力再去科博。',food:true},
+   {t:'13:30',title:'國立科學博物館',where:'日本館＋地球館',dur:'約1–1.5小時',ic:'🦕',via:'公園內步行約5分',detail:'9:00–17:00（16:30截止入館，大人¥630、小中高生免費）。只看恐龍化石＋地球館精選區，避免久站疲勞。'},
+   {t:'17:30',title:'阿美橫町',where:'JR高架下商店街',dur:'散步採買約60分＋晚餐',ic:'🍖',via:'步行約10分',detail:'晚餐：肉の大山 上野店（メンチ・定食 ¥880起）或宇奈とと（鰻丼 ¥590起）。邊逛邊買伴手禮後回飯店。',food:true},
+  ]},
+ {id:'D4',date:'2/04（四）',title:'御殿場 Outlet＋富士山',color:'#d97706',x:210,y:222,load:65,loadTxt:'步行量：中高（戶外冷風）',transport:'JR巴士約1小時40分',
+  summary:'新宿Busta巴士 → 御殿場Outlet（夢の大橋看富士山）→ 提早吃午餐避尖峰 → 17:00回程巴士',
+  steps:[
+   {t:'08:25',title:'新宿發車',where:'新宿Busta（JR巴士）',dur:'車程約1h40m・坐著休息',ic:'🚌',via:'飯店→新宿 約20分（先到巴士站）',detail:'約1個月前開放預約，務必事先訂票（巴士不刷IC）。07:50前到站候車，車上可補眠。'},
+   {t:'10:05',title:'抵達 Outlet',where:'御殿場 Premium Outlets',dur:'園區逛街約5小時',ic:'🛍',via:'巴士直達園區門口',detail:'冬季10:00–19:00。先到 East Zone 夢の大橋（步行約5分）拍富士山，晴天視野最佳。'},
+   {t:'11:00',title:'提早午餐',where:'フードコート／餐廳區',dur:'約45分',ic:'🍜',via:'園區內步行',detail:'提早11點前坐下吃避開12點尖峰：East Food Bazaar 選擇多，或 Hillside「いただきテラス」窗邊看富士山。靜岡「さわやか」先登記受付、逛街等位。',food:true},
+   {t:'14:00',title:'繼續逛街',where:'West＋East 兩區',dur:'約2.5小時',ic:'👟',via:'園區內接駁步行',detail:'只逛兩區控制步行，預留結帳與休息時間。戶外冷風大，暖暖包與外套備好。'},
+   {t:'17:00',title:'回程巴士',where:'Outlet → 新宿',dur:'車程約1h40m',ic:'🚌',via:'巴士回程',detail:'約18:40到新宿，轉車回濱松町飯店。回程不加排都廳展望台（時間太晚）。'},
+  ]},
+ {id:'D5',date:'2/05（五）',title:'teamLab 豐洲日',color:'#0891b2',x:210,y:352,load:50,loadTxt:'步行量：中',transport:'淺草線轉大江戶線約25分',
+  summary:'teamLab Planets 上午時段 → 豐洲午餐 → 回飯店；傍晚體力夠可順遊淺草寺',
+  steps:[
+   {t:'09:00',title:'飯店出發',where:'大門 → 豐洲',dur:'車程約20分',ic:'🚃',via:'都營大江戶線直達',detail:'大門站搭大江戶線直達豐洲站，0轉乘。'},
+   {t:'09:30',title:'teamLab Planets',where:'豐洲 teamLab Planets',dur:'體驗約2–2.5小時',ic:'✨',via:'豐洲站步行約8分',detail:'預約時段票（現場不售票，建議儘早訂上午）。涉水區要脫鞋，備乾衣物襪子；室內站著走，排隊段可坐下休息。'},
+   {t:'12:00',title:'豐洲午餐',where:'LaLaport／千客万来',dur:'約60分',ic:'🍣',via:'步行約5–10分',detail:'LaLaport豐洲（可預約餐廳、站直結）或豊洲 千客万来（江戸風街區、邊逛邊吃＋免費足湯）。提早一點進去避開尖峰。',food:true},
+   {t:'14:30',title:'回飯店休息',where:'濱松町飯店',dur:'休息整理行李',ic:'🏨',via:'原路回程約20分',detail:'回飯店整理行李、讓小孩休息。傍晚體力夠可去淺草寺逛仲見世（都營淺草線直達約10分），不夠就直接休息。'},
+  ],
+  alt:'<b>備案（teamLab 票售罄時二擇一）：</b>① <b>SMALL WORLDS TOKYO</b>（有明，現場售票，純視覺微縮模型，交通：豐洲轉百合鷗線約10分）② <b>東京巨蛋城</b>（水道橋，免預約＋免費冬季燈飾，從飯店過去約15分）。'},
+ {id:'D6',date:'2/06（六）',title:'新宿御苑＋回國',color:'#2563eb',x:750,y:352,load:45,loadTxt:'步行量：中',transport:'御苑約35分＋單軌直達機場約20分',
+  summary:'新宿御苑（梅林＋溫室）→ 簡單午餐 → 回飯店取行李 → 單軌電車去羽田 → JL099回松山',
+  steps:[
+   {t:'07:30',title:'早餐退房',where:'MYSTAYS Premier 濱松町',dur:'約45分',ic:'🍳',via:'飯店內',detail:'含早餐計劃才有飯店早餐，素泊まり計劃則外出吃；退房後行李寄放櫃台，輕裝出門去御苑。'},
+   {t:'09:00',title:'新宿御苑',where:'日本庭園梅林＋溫室',dur:'約2.5小時',ic:'🌸',via:'飯店→新宿御苑前 約35分',detail:'9:00開園（大人¥500、中學生以下免費）。冬季路線：日本庭園梅林（2月梅花初開）→ 溫室看熱帶植物，不走全園。'},
+   {t:'11:30',title:'御苑前午餐',where:'新宿三丁目／御苑前',dur:'約60分',ic:'🍜',via:'步行約5分',detail:'丸亀製麺 新宿御苑前（快、兒童OK）或 KICHIRI MOLLIS。吃飽再回去拿行李，時間很從容。',food:true},
+   {t:'13:30',title:'回飯店取行李',where:'MYSTAYS Premier 濱松町',dur:'約10分',ic:'🧳',via:'電車回濱松町',detail:'拿行李後搭單軌電車（濱松町站）或都營淺草線（大門站）直達羽田。'},
+   {t:'14:00',title:'前往羽田',where:'單軌電車／都營淺草線',dur:'車程約20–25分',ic:'🚃',via:'濱松町→羽田（單軌）或大門→羽田（京急）',detail:'約14:30抵機場，離18:05起飛還有3.5小時，免稅店與晚餐慢慢逛。'},
+   {t:'18:05',title:'回程起飛',where:'JL099 羽田→松山',dur:'21:00抵達',ic:'🛬',via:'JAL國內線櫃台',detail:'21:00到松山，隔週2/11才開學，時間緩衝充足。'},
+  ]}
+];
+
+const BUDGET=[
+ ['機票 JL 來回',98432,'四人含稅（2成人＋7歲、9歲兒童）'],
+ ['住宿 5晚（MYSTAYS Premier）',31467,'楽天 ¥154,400（早鳥）/ ¥168,000（ECO），約 NT$31,467–34,238，另付住宿稅'],
+ ['當地交通',8500,'SUGOCA＋御殿場巴士，約 NT$7,500–9,500'],
+ ['門票',3150,'動物園＋科博＋teamLab＋御苑，約 NT$3,000–3,300'],
+ ['餐飲（午晚餐）',12500,'約 NT$10,000–15,000'],
+ ['購物預算',27000,'芭蕾＋Outlet＋伴手禮，約 NT$20,000–34,000']
+];
+
+/* ===== overview flow ===== */
+let cur=0, playing=false, timer=null;
+const nodesG=document.getElementById('nodes'), detail=document.getElementById('detail'),
+      prog=document.getElementById('prog'), dot=document.getElementById('dot'), dayBtns=document.getElementById('dayBtns');
+
+DAYS.forEach((d,i)=>{
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.setAttribute('class','node'); g.dataset.i=i;
+  g.innerHTML=`<rect x="${d.x-95}" y="${d.y-42}" width="190" height="84" rx="16" fill="#f8fafc" stroke="${d.color}" stroke-width="2.5"/>
+    <text x="${d.x}" y="${d.y-8}" text-anchor="middle" font-size="19" font-weight="700" fill="${d.color}">${d.id} · ${d.title}</text>
+    <text x="${d.x}" y="${d.y+16}" text-anchor="middle" font-size="13" fill="#667085">${d.date}</text>
+    <text x="${d.x}" y="${d.y+34}" text-anchor="middle" font-size="12" fill="#94a3b8">${d.transport}</text>`;
+  g.addEventListener('click',()=>select(i,true));
+  nodesG.appendChild(g);
+  const b=document.createElement('button'); b.textContent=`${d.id} ${d.date}`; b.dataset.i=i;
+  b.addEventListener('click',()=>{ select(i,true); document.getElementById('day'+(i+1)).scrollIntoView({behavior:'smooth'}); });
+  dayBtns.appendChild(b);
+});
+
+function select(i,stop){
+  cur=i;
+  document.querySelectorAll('.node').forEach((n,j)=>n.classList.toggle('active',j===i));
+  document.querySelectorAll('#dayBtns button').forEach((b,j)=>b.classList.toggle('active',j===i));
+  dot.setAttribute('cx',DAYS[i].x); dot.setAttribute('cy',DAYS[i].y); dot.setAttribute('fill',DAYS[i].color);
+  prog.style.width=((i+1)/DAYS.length*100)+'%';
+  const d=DAYS[i];
+  detail.innerHTML=`<h3>${d.id}｜${d.date} ${d.title}</h3>
+    <div class="meta"><span class="chip">${d.transport}</span><span class="chip walk">${d.loadTxt}</span></div>
+    <div class="meter"><i style="width:${d.load}%"></i></div>
+    <p>${d.summary}</p><p class="hint">↓ 下方有本日詳細流程圖，或點任意步驟看交通與餐飲細節。</p>`;
+  if(stop) stopPlay();
+}
+function step(dir){ select((cur+dir+DAYS.length)%DAYS.length,false); }
+document.getElementById('prevBtn').onclick=()=>step(-1);
+document.getElementById('nextBtn').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight') step(1);
+  if(e.key==='ArrowLeft') step(-1);
+  if(e.key===' '){ e.preventDefault(); togglePlay(); }
+});
+const playBtn=document.getElementById('playBtn'), playState=document.getElementById('playState');
+function stopPlay(){ if(!playing) return; playing=false; clearInterval(timer); playBtn.textContent='▶ 自動播放流程'; playState.textContent=''; }
+function togglePlay(){
+  if(playing){ stopPlay(); return; }
+  playing=true; playBtn.textContent='⏸ 暫停'; playState.textContent='播放中…空格暫停，點節點跳轉';
+  timer=setInterval(()=>{ cur=(cur+1)%DAYS.length; select(cur,false); },2600);
+}
+playBtn.onclick=togglePlay;
+document.getElementById('resetBtn').onclick=()=>{ stopPlay(); select(0,false); };
+
+/* ===== daily detailed flows ===== */
+const dailyWrap=document.getElementById('dailySections');
+DAYS.forEach((d,di)=>{
+  const sec=document.createElement('section');
+  sec.className='panel'; sec.id='day'+(di+1);
+  sec.style.setProperty('--dc',d.color);
+  const flow=document.createElement('div'); flow.className='flow';
+  d.steps.forEach((s,si)=>{
+    const el=document.createElement('div');
+    el.className='step'+(s.food?' food':''); el.dataset.day=di; el.dataset.step=si;
+    el.innerHTML=`<span class="ic">${s.ic||''}</span><div class="time">${s.t}</div><div class="t">${s.title}</div><div class="where">${s.where}</div><span class="dur">⏱ ${s.dur}</span>`;
+    el.addEventListener('click',()=>showStep(di,si));
+    flow.appendChild(el);
+    if(si<d.steps.length-1){
+      const c=document.createElement('div'); c.className='conn';
+      c.innerHTML=`<div class="lbl">${d.steps[si+1].via||'→'}</div><div class="arr">➜</div>`;
+      flow.appendChild(c);
+    }
+  });
+  const sd=document.createElement('div'); sd.className='stepdetail'; sd.id='sd'+di;
+  sec.innerHTML=`<div class="dayhead"><span class="no" style="color:${d.color};font-weight:800">${d.id}</span><h2>${d.title}</h2><span class="date">${d.date}｜${d.transport}｜${d.loadTxt}</span></div>
+    <p class="hint" style="margin-top:6px">${d.summary}（點流程圖任一步，看交通・停留時間・餐飲細節）</p>`;
+  sec.appendChild(flow); sec.appendChild(sd);
+  if(d.alt){ const a=document.createElement('div'); a.className='alt'; a.innerHTML=d.alt; sec.appendChild(a); }
+  dailyWrap.appendChild(sec);
+});
+
+function showStep(di,si){
+  const d=DAYS[di], s=d.steps[si];
+  document.querySelectorAll(`.step[data-day="${di}"]`).forEach((el,j)=>el.classList.toggle('active',j===si));
+  document.getElementById('sd'+di).innerHTML=
+    `<b>${s.ic||''} ${s.t}｜${s.title}</b>（${s.where}・⏱ ${s.dur}）<br>${s.detail}`+
+    (si>0?`<br><span style="color:#475467">🚃 前往方式：${s.via||'—'}</span>`:'');
+  select(di,true);
+}
+DAYS.forEach((d,di)=>showStepSilent(di,0));
+function showStepSilent(di,si){
+  const d=DAYS[di], s=d.steps[si];
+  document.querySelectorAll(`.step[data-day="${di}"]`).forEach((el,j)=>el.classList.toggle('active',j===si));
+  document.getElementById('sd'+di).innerHTML=`<b>${s.ic||''} ${s.t}｜${s.title}</b>（${s.where}・⏱ ${s.dur}）<br>${s.detail}`;
+}
+
+/* ===== budget ===== */
+const budgetEl=document.getElementById('budget'), bnote=document.getElementById('budgetNote');
+const max=Math.max(...BUDGET.map(b=>b[1]));
+BUDGET.forEach(([name,amt,desc])=>{
+  const row=document.createElement('div'); row.className='barrow';
+  row.innerHTML=`<span>${name}</span><div class="bar"><i data-w="${amt/max*100}"></i></div><span class="amt">NT$${amt.toLocaleString()}</span>`;
+  row.addEventListener('click',()=>{ bnote.textContent=`${name}：${desc}`; });
+  budgetEl.appendChild(row);
+});
+requestAnimationFrame(()=>document.querySelectorAll('.bar i').forEach(el=>el.style.width=el.dataset.w+'%'));
+bnote.textContent='固定支出合計約 NT$146,000–160,000；購物後總上限目標 NT$180,000。點任一列看說明。';
+
+/* ===== chapter nav active state ===== */
+const links=[...document.querySelectorAll('#chapNav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting) links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+  });
+},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>obs.observe(s));
+
+select(0,false);
+</script>
+</body>
+</html>
