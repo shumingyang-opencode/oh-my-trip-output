@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Plan B 三方案比較報告景點專頁：所有分析過的景點逐一以 HTML5 details 預設摺疊呈現，含適合年齡、2月注意、建議時間與待覆核項。">
+<title>景點介紹｜東京親子行程 Plan B 三方案比較</title>
+<style>
+:root{--paper:#faf6ec;--panel:#fffdf8;--ink:#2b2620;--muted:#6a5f4c;--rule:#e4ddcc;--accent:#9c2f1f;--accent-soft:#f8ece6;--good:#13834b;--good-soft:#e8f5ee;--warn:#b26a00;--warn-soft:#fdf3e2;--bad:#a33b3b;--bad-soft:#fbecec;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI","Microsoft YaHei","Noto Sans SC",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+.shell{width:min(920px,calc(100% - 40px));margin:0 auto;padding:36px 0 72px}
+h1{font-size:28px;line-height:1.35;margin:0 0 8px;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 6px}
+.meta{font-size:13px;color:var(--muted);border:1px solid var(--rule);border-radius:12px;background:var(--panel);padding:12px 16px;margin:18px 0 8px}
+.meta p{margin:4px 0}
+h2.group{font-size:19px;margin:34px 0 4px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.group-note{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+details.attraction{background:var(--panel);border:1px solid var(--rule);border-radius:12px;margin:10px 0;overflow:hidden}
+details.attraction>summary{cursor:pointer;list-style:none;padding:13px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:650;font-size:16px}
+details.attraction>summary::-webkit-details-marker{display:none}
+details.attraction>summary::before{content:"▸";color:var(--accent);font-size:14px;transition:transform .15s}
+details.attraction[open]>summary::before{transform:rotate(90deg)}
+details.attraction>summary:hover{background:#f7f1e2}
+details.attraction>summary .sub{font-weight:400;font-size:13px;color:var(--muted)}
+.chip{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.chip.scheme{background:var(--accent-soft);color:var(--accent)}
+.chip.backup{background:var(--warn-soft);color:var(--warn)}
+.chip.excluded{background:var(--bad-soft);color:var(--bad)}
+.chip.common{background:var(--good-soft);color:var(--good)}
+.body{padding:2px 18px 16px 42px;border-top:1px solid var(--rule)}
+.body p{margin:8px 0}
+.body ul{margin:8px 0;padding-left:20px}
+.body li{margin:3px 0}
+.body .label{font-weight:650;color:var(--ink)}
+.body .pending{color:var(--warn);font-weight:600}
+.body .checked{color:var(--muted);font-size:13px}
+table.facts{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+table.facts th,table.facts td{border:1px solid var(--rule);padding:6px 10px;vertical-align:top;text-align:left}
+table.facts th{background:#f7f1e2;width:118px;font-weight:650}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.toc a{font-size:13px;color:var(--accent);text-decoration:none;border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:4px 12px}
+.toc a:hover{background:#f7f1e2}
+.foot{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px}
+@media (max-width:640px){.body{padding-left:18px}h1{font-size:23px}}
+</style>
+<style>
+
+</style><style>
+/* trip-bar:start */
+#trip-bar{position:fixed;top:0;left:0;right:0;height:44px;z-index:2147483000;background:#fffdf8;border-bottom:1px solid #e4ddcc;display:flex;align-items:center;gap:14px;padding:0 12px;font-family:Georgia,"Noto Serif TC","Songti TC",serif;color:#2b2620;box-shadow:0 1px 8px rgba(60,50,20,.08);transition:transform .25s ease}
+#trip-bar.collapsed{transform:translateY(-105%)}
+#trip-bar .tb-title{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#trip-bar nav{display:flex;gap:4px;align-items:center;overflow-x:auto;white-space:nowrap}
+#trip-bar nav a{color:#5a5142;text-decoration:none;font-size:13px;padding:4px 8px;border-radius:999px}
+#trip-bar nav a:hover{background:#f1ebdb}
+#trip-bar nav a.current{background:#2b2620;color:#fffdf8}
+#trip-bar .tb-hide{margin-left:auto;font-size:12px;border:1px solid #d8cfb8;background:#fffdf8;color:#5a5142;border-radius:999px;padding:3px 10px;cursor:pointer;white-space:nowrap}
+#trip-bar-show{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2147482999;background:#fffdf8;border:1px solid #d8cfb8;border-top:none;border-radius:0 0 10px 10px;font-size:11px;color:#5a5142;padding:2px 12px;cursor:pointer}
+html[data-archify-artifact] body{padding-top:44px}
+.toolbar{top:52px!important}
+.theme-controls,.tool-menu.style-menu,.tool-menu.export-menu,#btn-theme,#btn-preset,.preset-wrap,#btn-export,.export-wrap{display:none!important}
+/* trip-bar:end */
+</style></head>
+<body><!-- trip-bar:start --><div id="trip-bar" role="banner"><span class="tb-title">東京 2027/02/01–02/06 · Plan B 三案比較</span><nav aria-label="章節"><a href="index.html">總覽</a><a href="s1.html">S1 東連住</a><a href="s2.html">S2 新宿連住</a><a href="s3.html">S3 橫濱均衡版</a><a href="transit.html">地鐵圖</a><a href="attractions.html" class="current" aria-current="page">景點</a><a href="budget.html">預算</a></nav><button id="trip-bar-hide" type="button" class="tb-hide" aria-label="隱藏標題列">隱藏</button></div><button id="trip-bar-show" type="button" hidden aria-label="顯示標題列">標題列</button><!-- trip-bar:end -->
+<div class="shell">
+<h1>景點介紹｜Plan B 三方案比較</h1>
+<p class="lede">所有分析過的景點逐一整理，點標題展開看詳細介紹；預設全部摺疊，方便快速掃描與比較。</p>
+<div class="meta">
+<p><strong>範圍：</strong>S1／S2／S3 三案納入景點、已淘汰 S5（箱根過夜）／S6（河口湖過夜）／S7（橫濱一日遊）分析過的景點、備案景點，以及紅線排除並說明原因的景點。</p>
+<p><strong>對象：</strong>2 位成人＋9 歲、7 歲兒童；中慢速節奏、每日最多 1 個主景點、每日步行目標約 ≤6 公里。</p>
+<p><strong>查證口徑：</strong>營業時間與門票以 TRIP.md 既有查證（多為 2026-12-26/27）為準，標「待覆核」者為訂位／出發前一週需再查官網的項目；2027 年 2 月實際天氣無法事先預測。</p>
+</div>
+<nav class="toc" aria-label="景點分組">
+<a href="#ballet">芭蕾採買</a><a href="#tokyo-east">東京東</a><a href="#tokyo-west">東京市區</a><a href="#yokohama">橫濱</a><a href="#hakone">箱根</a><a href="#kawaguchiko">河口湖</a><a href="#excluded">已排除</a>
+</nav>
+
+<h2 class="group" id="ballet">芭蕾採買（窗口共同前提）</h2>
+<p class="group-note">三案都要完成，差別只在排哪一天。</p>
+
+<details class="attraction">
+<summary>Chacott 代官山本店 <span class="chip common">三案共同</span><span class="sub">鞋＋舞衣採買，全家同行約 2.5 小時</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>芭蕾用品專門店，買芭蕾鞋與舞衣是本趟共同前提。代官山店每日 11:00–19:00、年中無休（Plan A 官網查證 2026-12-26）。</p>
+<ul>
+<li><span class="label">適合：</span>任務型景點，全家同行；孩子可現場試穿。Pointe 鞋 fitting 需官網預約（一人一日一格、遲到 10 分鐘取消），軟鞋免預約。</li>
+<li><span class="label">時間／步行：</span>抓約 2.5 小時，店內以坐著試穿為主，步行量低。</li>
+<li><span class="label">排在哪：</span>S1／S2 的 D2；S3 均衡版移至 D5 全天（避免與搬家日疊加）。</li>
+<li><span class="label">2 月注意：</span><span class="pending">待覆核</span> 出發前一週確認 fitting 預約開放時點。</li>
+</ul>
+<p class="checked">查證基準：Chacott 官網（2026-12-26，沿用 Plan A）。</p>
+</div>
+</details>
+
+<details class="attraction">
+<summary>YUMIKO 東京ブティック（澀谷） <span class="chip common">三案共同</span><span class="sub">leotard 現貨為主，客製款當趟拿不到</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>芭蕾服飾品牌 YUMIKO 的東京直營店（澀谷神南一帶），以現貨 leotard 試穿採買為主；客製款約需 2–3 個月，本趟無法取得。</p>
+<ul>
+<li><span class="label">適合：</span>與 Chacott 同日完成、午餐可排同街的 TGI Fridays 澀谷神南店銜接。</li>
+<li><span class="label">時間／步行：</span>抓約 2.5 小時；排午後到店較穩妥。</li>
+<li><span class="label">排在哪：</span>S1／S2 的 D2；S3 的 D5（D3 搬家日僅「視體力可選加排」，主採買日仍為 D5）。</li>
+<li><span class="label">2 月注意：</span><span class="pending">待覆核</span> 週二開店時刻有 11:00 與 12:00 兩種說法（二手來源分歧），排程以午後到店規避；週一休店。</li>
+</ul>
+<p class="checked">查證基準：Plan A 查證（2026-12-26）＋ Plan B 三案 slot 深挖（2026-12-27）。</p>
+</div>
+</details>
+
+<h2 class="group" id="tokyo-east">東京東：上野・淺草・豐洲一帶</h2>
+<p class="group-note">S1 基地所在區域；S2／S3 亦以一日前往。</p>
+
+<details class="attraction">
+<summary>上野動物園（東園重點） <span class="chip scheme">S1 D3・S2 D3・S3 D4</span><span class="sub">大人 ¥600、小學生以下免費；全程步行量最高日</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>上野公園內的動物園，只走東園重點區（熊貓、猩猩山等），午間在園內「さるやまキッチン」坐下休息，避免全園走完。</p>
+<table class="facts">
+<tr><th>營業／門票</th><td>9:30–17:00、週一休園；成人 ¥600、小學生以下免費（官網查證 2026-12-26）。</td></tr>
+<tr><th>建議時間</th><td>上午入園約 2–2.5 小時；與科博同日是全程步行最高日，靠園內午餐調節。</td></tr>
+<tr><th>適合年齡</th><td>9／7 歲皆適合；2 月動物活動量較低但園區人少、排隊短。</td></tr>
+<tr><th>2 月注意</th><td>冬季日照短、戶外停留偏冷，排上午時段；<span class="pending">待覆核</span> 2027/2 特別展與休園日。</td></tr>
+</table>
+<p class="checked">查證基準：動物園官方（2026-12-26）。</p>
+</div>
+</details>
+
+<details class="attraction">
+<summary>國立科學博物館（精選） <span class="chip scheme">S1 D3・S2 D3・S3 D4</span><span class="sub">只看恐龍＋地球館重點 1–1.5 小時</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>上野公園內的科學博物館，恐龍骨架與地球館是兒童最有感的區域，本案只取精選、不走完整場館。</p>
+<table class="facts">
+<tr><th>營業／門票</th><td>9:00–17:00（16:30 最後入館）、週一休館；一般 ¥630、小中高生免費（官網查證 2026-12-26）。</td></tr>
+<tr><th>與動物園組合</th><td>同在上野、步行相近，可拼成完整「上野日」；這也是本趟最多步行的一天（約 5–6 公里）。</td></tr>
+<tr><th>2 月注意</th><td>室內景點可避寒、終止一日耗體力；<span class="pending">待覆核</span> 2027/2 特展是否需另外購票／預約。</td></tr>
+</table>
+</div>
+</details>
+
+<details class="attraction">
+<summary>淺草寺・淺草一帶 <span class="chip scheme">S1 D4/D6 選項</span><span class="sub">輕量散步型，非主景點日</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>雷門、仲見世通與淺草寺本堂一帶，適合晨間或退房日輕量散步、人潮相對少的時段。</p>
+<ul>
+<li><span class="label">在本案的角色：</span>S1 的 D4 彈性日選項之一、D6 退房後輕量上午選項；Plan A 亦列為 D5 午後「體力許可才加」的選項，不預先綁定。</li>
+<li><span class="label">適合：</span>散步＋小吃，步行量可控；不適合當成需排隊入場的主景點日。</li>
+<li><span class="label">2 月注意：</span>戶外為主、清晨偏冷；<span class="pending">待覆核</span> 節分（2/3）前後人潮。</li>
+</ul>
+</div>
+</details>
+
+<details class="attraction">
+<summary>teamLab Planets TOKYO（豐洲） <span class="chip scheme">僅 S1 D5 主排</span><span class="sub">線上預約制、涉水脫鞋；S2／S3 已移除</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>豐洲的沉浸式數位藝術展，有涉水區需脫鞋。兩個孩子最感興趣的類型，但需配合場次時間與預約。</p>
+<table class="facts">
+<tr><th>票價／規則</th><td>成人 ¥3,600 起（變動價）、4–12 歲 ¥1,500、3 歲以下免費；現場不售票、線上預約，取消不可、入場 2 小時前可改時間（官方 FAQ 查證 2026-12-26）。</td></tr>
+<tr><th>日期限制</th><td>2/04（四）休館，只能排 2/05（五）上午或 2/03（三）。</td></tr>
+<tr><th>準備</th><td>備乾衣物與襪子；穿易捲褲管的衣服較方便。</td></tr>
+<tr><th>2 月注意</th><td><span class="pending">待覆核</span> 2/05 上午場售票開放時點，建議開賣即訂；售罄改備案（見下兩項）。</td></tr>
+</table>
+<p><span class="label">方案取捨：</span>S1 保留並排 D5 上午；S3、其後 S2 均比照使用者指示移除，改彈性日／天氣備援。</p>
+</div>
+</details>
+
+<details class="attraction">
+<summary>SMALL WORLDS TOKYO（有明） <span class="chip backup">備案</span><span class="sub">teamLab 售罄時的室內備案</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>有明的微縮模型主題展館（機場、城市、動畫場景等），室內、可控步行量，適合當 teamLab 備案或雨天替代。</p>
+<ul>
+<li><span class="label">在本案的角色：</span>S1 D5 主景點改備案（2026-12-27 slot 拍板）：teamLab 改備案，主排 SMALL WORLDS 或東京巨蛋城擇一。</li>
+<li><span class="label">2 月注意：</span><span class="pending">待覆核</span> 2/05 是否營運、票價與兒童票價，訂前確認。</li>
+</ul>
+</div>
+</details>
+
+<details class="attraction">
+<summary>東京巨蛋城（水道橋） <span class="chip backup">備案</span><span class="sub">遊樂設施＋購物，市區易抵達</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>東京巨蛋旁的遊樂園與購物設施，交通便利、室內外混合，適合短時間活動量補充。</p>
+<ul>
+<li><span class="label">在本案的角色：</span>與 SMALL WORLDS 並列 S1 D5 的備案選項（二擇一）。</li>
+<li><span class="label">2 月注意：</span>戶外設施冬季受風與低溫影響較大，排白天時段；<span class="pending">待覆核</span> 2 月營業日與各設施票價。</li>
+</ul>
+</div>
+</details>
+
+<details class="attraction">
+<summary>豐洲千客万来（teamLab 日午餐） <span class="chip backup">餐食點</span><span class="sub">飲食 10:00–22:00、免費足湯庭園</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>豐洲市場旁的商業設施，餐飲選擇多、有免費足湯庭園，適合作為 teamLab 場次前後的用餐與休憩點。</p>
+<ul>
+<li><span class="label">查證：</span>官方飲食 10:00–22:00、年中無休（Plan A 查證 2026-12-26）；備案為 LaLaport 豐洲（約 30 店有兒童餐）。</li>
+<li><span class="label">2 月注意：</span>足湯為戶外，冬季使用需看體感；午餐尖峰時段人多，建議邊逛邊分食、避免久候。</li>
+</ul>
+</div>
+</details>
+
+<details class="attraction">
+<summary>東京都廳南展望室 <span class="chip backup">Plan A 可選加項</span><span class="sub">免費夜景，可選、不可綁行程</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>都廳免費展望室（南側），傍晚至夜間看新宿夜景，屬「體力與天候許可才去」的可選加項。</p>
+<ul>
+<li><span class="label">在本案的角色：</span>Plan A 定版為 D1 可選加項；Plan B 三案未列入主排，僅在抵達日體力允許時可考慮。</li>
+<li><span class="label">2 月注意：</span><span class="pending">待覆核</span> 2027/2 開放時間與入場限制；夜間風大，展望室本身為室內，影響較小。</li>
+</ul>
+</div>
+</details>
+
+<h2 class="group" id="tokyo-west">東京市區：新宿・澀谷一帶</h2>
+
+<details class="attraction">
+<summary>新宿御苑（梅林＋溫室一圈） <span class="chip scheme">S1 D4・S2 D5 選項</span><span class="sub">冬季 9:00–16:30，一般 ¥500、中學生以下免費</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>新宿的大型庭園，2 月看點為梅林與溫室圈，本案只走日本庭園梅林＋溫室一圈（約 9:00–11:30），不走全園。</p>
+<table class="facts">
+<tr><th>營業／門票</th><td>冬季 9:00–16:30、週一休園；一般 ¥500、中學生以下免費；溫室 9:30–16:00（環境省官方查證 2026-12-26）。</td></tr>
+<tr><th>適合</th><td>大片草地與溫室可讓孩子放電、又不需排隊；步行量可控。</td></tr>
+<tr><th>2 月注意</th><td>梅花花期視當年天候約在 2 月中下旬，2 月上旬可能僅部分開花；<span class="pending">待覆核</span> 當週開花情報。</td></tr>
+</table>
+</div>
+</details>
+
+<details class="attraction">
+<summary>GARDEN HOUSE SHINJUKU（NEWoMan） <span class="chip backup">餐食點</span><span class="sub">Plan A D1 晚餐定點，有兒童餐</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>新宿 NEWoMan 內的餐廳，週一至六 11:00–21:00（L.O. 20:00）、有兒童餐與兒童椅（官方查證 2026-12-26）。</p>
+<ul>
+<li><span class="label">在本案的角色：</span>Plan A 定版 D1 晚餐；Plan B 三案抵達日皆為晚班機，僅在時間許可時可參考，否則以基地附近輕量晚餐為原則。</li>
+</ul>
+</div>
+</details>
+
+<details class="attraction">
+<summary>御殿場 Premium Outlets <span class="chip excluded">B 案已排除</span><span class="sub">Plan A D4 日歸；Plan B 拍板不排</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>可遠眺富士山的戶外 outlet 園區，Plan A 排為 D4 日歸（JR 巴士新宿 08:25→10:05、17:00 回）；Plan B 改版時由使用者拍板刪除，不排 Outlet（東京連住版決策）。</p>
+<table class="facts">
+<tr><th>營業／交通</th><td>冬季 10:00–19:00、2027 年休館日為 2/25（2/4 正常營業）；JR 巴士平日成人 ¥1,900–2,000、小孩半價，須事先訂位（官方查證 2026-12-26）。</td></tr>
+<tr><th>午餐</th><td>「炭燒餐廳さわやか」發券制（9:00 起スマホ發券、10:30 開店），等待過久改園內フードコート。</td></tr>
+<tr><th>排除原因</th><td>Plan B 已決定改走河口湖／箱根一日遊或橫濱方向，不再以 Outlet 日取代彈性日；若之後改版再評估。</td></tr>
+</table>
+</div>
+</details>
+
+<h2 class="group" id="yokohama">橫濱（S3 主場，也可作 S1 一日遊）</h2>
+<p class="group-note">冬季特徵：海邊風大、日落早（約 17:20）、但有燈飾季。白天逛海灣、傍晚後轉燈飾與室內設施最適合。</p>
+
+<details class="attraction">
+<summary>橫濱冬季總評：會特別風大又冷嗎？<span class="chip common">先看這項</span><span class="sub">適合冬天去，但要排「白天海灣、傍晚燈飾與室內」</span></summary>
+<div class="body">
+<p><span class="label">結論：</span>橫濱冬天適合去，也是燈飾季——這是夏季沒有的優勢；只是海邊空曠處的風寒感會比東京市區明顯，應把海邊散步排在中午至傍晚前，傍晚後轉室內設施與燈飾短程散步。</p>
+<table class="facts">
+<tr><th>2 月氣候</th><td>橫濱平年值（氣象廳 1991–2020）：平均 6.7°C、日最高 10.8°C、日最低 3.1°C；夜間比東京略暖，但最高風向為北風、平均風速 3.7 m/s。</td></tr>
+<tr><th>風感</th><td>山下公園、紅磚倉庫、Cosmo World、港未來一帶空曠，北風直吹時體感會再低數度；日落約 17:20 後明顯變冷。</td></tr>
+<tr><th>穿著策略</th><td>防風外套＋帽子＋手套＋洋蔥式穿搭；孩子避免長時間站在海邊吹風，戶外停留以短程為原則。</td></tr>
+</table>
+<p><span class="label">景點其實不全在港口邊，可分三類安排：</span></p>
+<ul>
+<li><span class="label">海灣戶外：</span>山下公園、紅磚倉庫、未來港、Cosmo World——風大但最能代表橫濱，排白天。</li>
+<li><span class="label">室內景點：</span>杯麵博物館、新橫濱拉麵博物館、三溪園（庭園）等——避風避寒（杯麵博物館週二休館，本趟日期用不到，見下方項目）。</li>
+<li><span class="label">內陸街區：</span>中華街、元町、橫濱站周邊——相對遮風，適合傍晚與晚餐。</li>
+</ul>
+<p><span class="label">冬季限定活動（與本趟 2/1–2/6 有關）：</span></p>
+<ul>
+<li><span class="label">ヨコハマミライト燈飾：</span>2026/11/13–2027/03/31、16:00–23:00，橫濱站東口至港未來公園約 1.5km（詳見下方項目）。</li>
+<li><span class="label">2027 春節燈花：</span>至 2027/02/24、16:00–23:00，中華街全域＋山下公園「光之散步道」；2027 年春節為 2/6，本趟正逢燈飾檔期（詳見中華街項目）。</li>
+<li><span class="label">細部活動：</span><span class="pending">待覆核</span> 春節巡遊、獅舞等日期待中華街官網後續公布。</li>
+</ul>
+<p><span class="label">對 S3 的影響：</span>不用因怕冷排除橫濱 2 晚，但 D2 要這樣排——海邊活動放白天、盡量短程，傍晚後轉中華街／燈飾與室內設施；D1 抵達日晚間以中華街晚餐為主，不安排長時間海邊散步。</p>
+<p class="checked">查證基準：氣象廳橫濱平年值（2026-12-27 查）、ヨコハマミライト與橫濱中華街官方活動頁。</p>
+</div>
+</details>
+
+<details class="attraction">
+<summary>山下公園 <span class="chip scheme">S3 D2</span><span class="sub">海灣散步主軸，連接中華街與港未來</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>橫濱港邊的公園，可看冰川丸、聽海風、步行至紅磚倉庫／港未來。是橫濱慢速散步的核心動線。</p>
+<ul>
+<li><span class="label">適合：</span>中午至傍晚前散步最舒適；孩子可在草地／廣場活動。</li>
+<li><span class="label">2 月注意：</span>空曠海邊風最大的一段，防風外套與帽子必備；日落後體感驟降，久留不適合。</li>
+</ul>
+</div>
+</details>
+
+<details class="attraction">
+<summary>橫濱中華街＋2027 春節燈花 <span class="chip scheme">S3 D1 晚餐・D2</span><span class="sub">燈飾至 2027-02-24，春節為 2/6</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>中華街商店街＋餐廳聚落，S3 抵達日晚餐與 D2 午餐都在此（Rose Hotel 附屬重慶飯店亦在此區）。</p>
+<table class="facts">
+<tr><th>2027 春節燈花</th><td>2026/11/1–2027/02/24、16:00–23:00，中華街全域＋山下公園「光之散步道」＋市場通橋「光之橋」，主視覺為大型龍燈（中華街發展協會官方）。</td></tr>
+<tr><th>與日期關係</th><td>2027 年春節為 2/6，本趟 2/1–2/6 正逢燈飾檔期；<span class="pending">待覆核</span> 春節巡遊／獅舞等活動的確切日期（官網後續公布）。</td></tr>
+<tr><th>適合</th><td>街區相對遮風、餐廳多，傍晚後看燈＋吃飯的組合對孩子負擔小。</td></tr>
+</table>
+</div>
+</details>
+
+<details class="attraction">
+<summary>橫濱紅磚倉庫 <span class="chip scheme">S3 D2</span><span class="sub">1號館 10–19／2號館 11–20（查證基準）</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>港邊歷史倉庫群，內有商店、展演與餐飲；B1 10:00–19:00、B2 11:00–20:00（本案查證基準，2026-12-27）。</p>
+<ul>
+<li><span class="label">適合：</span>室內外各半，可在海風強時轉入館內；與山下公園、Cosmo World 可組慢速港灣一日。</li>
+<li><span class="label">2 月注意：</span><span class="pending">待覆核</span> 2027/2 特展與營業時間；戶外廣場冬季風大，停留以短程為原則。</li>
+</ul>
+</div>
+</details>
+
+<details class="attraction">
+<summary>橫濱 Cosmo World（摩天輪等遊樂設施） <span class="chip scheme">S3 D2 主景點</span><span class="sub">週二可去；2 月行事曆待確認</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>港未來水邊的遊樂園，有大型摩天輪與多項設施，是 2/02（週二）避開休館景點後的主要戶外景點。</p>
+<table class="facts">
+<tr><th>營業</th><td>冬季平日 11:00–20:00，慣例週四休園＋不定期維護（<span class="pending">待覆核</span> 2027 年 2 月行事曆，官網發布後確認）。</td></tr>
+<tr><th>適合</th><td>9／7 歲可玩的設施多；排白天時段，避開傍晚海風與低溫。</td></tr>
+<tr><th>天氣風險</th><td>強風時戶外設施可能停運；若停運，D2 改以紅磚倉庫＋山下公園＋中華街慢遊組成。</td></tr>
+</table>
+</div>
+</details>
+
+<details class="attraction">
+<summary>杯麵博物館（カップヌードルミュージアム） <span class="chip backup">備案（週二休館）</span><span class="sub">手作體驗最適合孩子，但本趟日期用不到</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>可手作專屬杯麵的體驗館，是橫濱對兒童最友善的室內景點之一。</p>
+<ul>
+<li><span class="label">限制：</span>每週二休館，10:00–18:00（官方查證 2026-12-26）。S3 的橫濱主日為 2/02（週二），故不排；若之後改版將橫濱整日改到非週二，才可納入。</li>
+<li><span class="label">2 月注意：</span>體驗需分時段手作，<span class="pending">待覆核</span> 假日（2/6 春節）人潮與預約方式。</li>
+</ul>
+</div>
+</details>
+
+<details class="attraction">
+<summary>橫濱動物園 Zoorasia <span class="chip excluded">週二休園＋步行量大</span><span class="sub">每週二休園 9:30–16:30</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>橫濱近郊的大型動物園，園區廣、步行量高。</p>
+<ul>
+<li><span class="label">排除原因：</span>每週二休園（官方查證 2026-12-26），與 S3 橫濱主日（週二）衝突；且步行量不符合中慢速節奏。</li>
+</ul>
+</div>
+</details>
+
+<details class="attraction">
+<summary>麵包超人兒童博物館（橫濱） <span class="chip backup">備案</span><span class="sub">週二營業，但年齡可能偏小</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>以麵包超人為主題的兒童博物館，週二營業（無定期休館，查證 2026-12-26）。</p>
+<ul>
+<li><span class="label">評估：</span>目標年齡偏學齡前，9／7 歲可能覺得幼稚，僅列為橫濱日的天氣備案，不列主排。</li>
+</ul>
+</div>
+</details>
+
+<details class="attraction">
+<summary>ヨコハマミライト（港未來燈飾） <span class="chip scheme">冬季限定・傍晚選項</span><span class="sub">2026/11/13–2027/03/31，16:00–23:00</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>橫濱站東口至港未來公園約 1.5km 的冬季燈飾（官方），是橫濱冬天最具代表性的夜間景觀。</p>
+<ul>
+<li><span class="label">在本案的角色：</span>S3 的 D1／D2 傍晚可短距離散步觀賞；不需專程久站，15–30 分鐘的「看燈＋回飯店」即可。</li>
+<li><span class="label">2 月注意：</span>入夜後海邊風冷，孩子以防風保暖為優先；這是冬季才有的景觀，夏季不適用。</li>
+</ul>
+<p class="checked">查證基準：ヨコハマミライト官方（2026-12-27 查）。</p>
+</div>
+</details>
+
+<h2 class="group" id="hakone">箱根一日遊（S2 D4 選項之一；S5 已淘汰）</h2>
+<p class="group-note">選它的理由：新宿直達、陰天多雲時比河口湖更可行；S2 以 D5 彈性日作天氣備援對調。</p>
+
+<details class="attraction">
+<summary>箱根雕刻之森美術館 <span class="chip scheme">S2 D4</span><span class="sub">戶外雕塑＋室內展，步行量中等</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>箱根的戶外雕塑美術館，作品散置於庭園中，孩子可以走走摸摸、踩草地，屬於「美術館但不無聊」的類型。</p>
+<table class="facts">
+<tr><th>時間／步行</th><td>建議停留約 1.5–2 小時；園區步行量中等，需留體力給回程。</td></tr>
+<tr><th>2 月注意</th><td>戶外為主、山區較冷且可能有霧；<span class="pending">待覆核</span> 2027/2 營業時間與票價。</td></tr>
+<tr><th>組合</th><td>與箱根湯本溫泉街同日：上午雕刻之森、下午湯本散步用餐。</td></tr>
+</table>
+</div>
+</details>
+
+<details class="attraction">
+<summary>箱根湯本溫泉街 <span class="chip scheme">S2 D4</span><span class="sub">Romancecar 新宿→箱根湯本約 85 分</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>箱根入口的溫泉街，商店與小吃集中，適合在登山電車前後短暫停留、吃點心與買伴手禮。</p>
+<ul>
+<li><span class="label">交通：</span>小田急 Romancecar 新宿→箱根湯本約 85 分直達（無轉乘負擔，這是新宿基地最大的優勢）。</li>
+<li><span class="label">2 月注意：</span>山區日落早，下山班次要先抓回程上限，建議 16 時前離開湯本一帶。</li>
+</ul>
+</div>
+</details>
+
+<details class="attraction">
+<summary>大涌谷（纜車） <span class="chip backup">天氣依存</span><span class="sub">強風／濃霧時纜車停駛</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>箱根的火山地形觀景點（黑雞蛋聞名），靠纜車串連多個景點。</p>
+<ul>
+<li><span class="label">風險：</span>天氣變數最大——強風或濃霧時纜車停駛、景色能見度低。本案在 S2 的前提是「晴朗才加碼，陰天以雕刻之森＋湯本為主」。</li>
+<li><span class="label">2 月注意：</span><span class="pending">待覆核</span> 出發前一晚查纜車營運與能見度；不要把回程時間壓在纜車末班。</li>
+</ul>
+</div>
+</details>
+
+<details class="attraction">
+<summary>蘆之湖・海賊船 <span class="chip backup">天氣依存</span><span class="sub">湖上遊船，能見度差時體驗打折</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>箱根的火山湖，可搭觀光船（海賊船式樣）遊湖、遠眺富士山（天氣好時）。</p>
+<ul>
+<li><span class="label">風險：</span>與大涌谷同屬「看天」型景點——霧大或風強時只有搭船沒有景色；一日遊時間有限時以雕刻之森優先。</li>
+<li><span class="label">2 月注意：</span>甲板風大，保暖優先；<span class="pending">待覆核</span> 冬季航班與票價。</li>
+</ul>
+</div>
+</details>
+
+<h2 class="group" id="kawaguchiko">河口湖一日遊（S1 D4／S2 D4 選項；S6 已淘汰）</h2>
+<p class="group-note">選它的理由：富士山景與湖畔；但 2 月是全年最冷、積雪最深的時段，天氣二元風險最高。</p>
+
+<details class="attraction">
+<summary>河口湖湖畔・富士山景 <span class="chip scheme">S1 D4・S2 D4 晴天選項</span><span class="sub">2 月平年：高 6.6°C／低 −4.8°C，雪日約 9.9 天</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>河口湖畔看富士山倒映的經典景點，可散步、搭遊覽船或在湖畔咖啡休憩。</p>
+<table class="facts">
+<tr><th>2 月氣候</th><td>河口湖觀測所平年值：2 月均溫 0.6°C、日最高 6.6°C、日最低 −4.8°C；降水 55.4mm、雪日平均 9.9 天，最深積雪平年值 24cm，積雪 ≥10cm 的期間約 1/21–2/6（氣象廳 1991–2020，查證 2026-12-27）。</td></tr>
+<tr><th>天氣判定</th><td>看富士山是二元判定：晴朗乾燥才值得去，陰天／濃霧／降雪時景觀歸零。S2 以「晴朗選河口湖、多雲選箱根」原則二擇一，D5 彈性日可對調。</td></tr>
+<tr><th>交通</th><td>新宿「富士回遊」特急或巴士約 2 小時直達；S1 自東京東側前往需經新宿轉車，單程約 2.5–3 小時。</td></tr>
+</table>
+<p class="checked">查證基準：氣象廳河口湖觀測所平年值＋2026–27 冬季季節預報（關東甲信偏暖 60%、降水偏多 50%），見 research/kawaguchiko-feb-weather-2026-12-27.md。</p>
+</div>
+</details>
+
+<details class="attraction">
+<summary>忍野八海 <span class="chip backup">河口湖同日選配</span><span class="sub">湧泉池沼群，步行量較大</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>富士山湧泉形成的池沼群（出口池等），具代表性的茅葺屋根村落景觀，可與河口湖同日擇一組合。</p>
+<ul>
+<li><span class="label">取捨：</span>一日遊時間有限時，湖畔與忍野八海擇一即可，不宜兩者貪心壓縮回程；巴士接駁需先查時刻。</li>
+<li><span class="label">2 月注意：</span><span class="pending">待覆核</span> 冬季巴士班次與池面結冰情況（結冰時景觀不同）。</li>
+</ul>
+</div>
+</details>
+
+<details class="attraction">
+<summary>富士急樂園（富士急ハイランド） <span class="chip backup">備案</span><span class="sub">河口湖站旁大型遊樂園，冬季戶外為主</span></summary>
+<div class="body">
+<p><span class="label">介紹：</span>河口湖站旁的大型遊樂園，以雲霄飛車等高強度設施聞名，另有部分兒童設施。</p>
+<ul>
+<li><span class="label">評估：</span>冬季戶外設施受風影響大、部分設施有年齡／身高限制，一日遊若主打富士山景則不排；僅在孩子強烈想玩且天氣晴朗時列備案。</li>
+<li><span class="label">2 月注意：</span><span class="pending">待覆核</span> 2027/2 營業日與各設施運作條件。</li>
+</ul>
+</div>
+</details>
+
+<h2 class="group" id="excluded">已分析但排除（紅線）</h2>
+<p class="group-note">這些景點都評估過，但因步行量、年齡合適性或日期限制而不排，列此備查避免之後重複討論。</p>
+
+<details class="attraction">
+<summary>東京迪士尼（樂園／海洋） <span class="chip excluded">紅線排除</span><span class="sub">需整日、高步行，不符中慢速節奏</span></summary>
+<div class="body">
+<p><span class="label">排除原因：</span>窗口共同紅線——需要一整天與大量步行、排隊時間長，與「每日最多 1 個主景點、中慢速」衝突；且會吃掉芭蕾採買日或上野日。</p>
+</div>
+</details>
+
+<details class="attraction">
+<summary>水族館類（品川水族館、橫濱八景島等） <span class="chip excluded">紅線排除</span><span class="sub">水族館為共同紅線</span></summary>
+<div class="body">
+<p><span class="label">排除原因：</span>窗口紅線明列水族館排除（含橫濱八景島城市水族館）；不因橫濱行程而納入。</p>
+</div>
+</details>
+
+<details class="attraction">
+<summary>晴空塔 <span class="chip excluded">紅線排除</span><span class="sub">高步行＋需預約登塔，不符節奏</span></summary>
+<div class="body">
+<p><span class="label">排除原因：</span>窗口紅線排除；登塔需另購票與排隊，且與上野日動線重疊、增加步行量。</p>
+</div>
+</details>
+
+<details class="attraction">
+<summary>鎌倉・日光 <span class="chip excluded">紅線排除</span><span class="sub">距離與步行量過大</span></summary>
+<div class="body">
+<p><span class="label">排除原因：</span>窗口紅線排除；兩者皆需較長交通與步行，6 天 5 晚且每日上限約 6 公里不適合排入。</p>
+</div>
+</details>
+
+<details class="attraction">
+<summary>五重塔・冰洞（富士山溶岩洞窟等） <span class="chip excluded">紅線排除</span><span class="sub">高步行／冬季通行風險</span></summary>
+<div class="body">
+<p><span class="label">排除原因：</span>窗口紅線明列五重塔、冰洞等排除；冰洞類在冬季有結冰與通行風險，亦不符合兒童步行節奏。</p>
+</div>
+</details>
+
+<details class="attraction">
+<summary>KidZania 等需聽日文講解的體驗 <span class="chip excluded">紅線排除</span><span class="sub">語言門檻不適合本趟</span></summary>
+<div class="body">
+<p><span class="label">排除原因：</span>窗口紅線明列 KidZania 等需日文講解的體驗排除；孩子日文程度不足以享受完整體驗。</p>
+</div>
+</details>
+
+<details class="attraction">
+<summary>箱根／河口湖過夜（S5／S6） <span class="chip excluded">方案已淘汰</span><span class="sub">景點同上，住宿版已被一日遊版取代</span></summary>
+<div class="body">
+<p><span class="label">淘汰原因：</span>S5（東京 3 晚＋箱根 2 晚）與 S6（東京 3 晚＋河口湖 2 晚）於 2026-12-27 淘汰賽第一、二輪淘汰——S6 回程車程最長且最不可控、捨棄 teamLab；S5 被 S2 一日遊版支配（功能相同但多一次搬家、D6 回程趕）。景點本身（雕刻之森、河口湖等）仍保留在一日遊版本中，見上方「箱根／河口湖一日遊」分組。</p>
+</div>
+</details>
+
+<div class="foot">
+<p>本頁為 Plan B 三方案比較報告的景點索引，所有營業時間、票價與天氣數據皆標示查證基準；標「待覆核」者請於訂位階段（約出發前 1 個月）與出發前一週再查官網。景點取捨與逐日排程以 TRIP.md 為準。</p>
+</div>
+</div>
+<!-- trip-bar:start -->
+<script>
+(function(){
+  try{localStorage.removeItem('archify-theme');localStorage.removeItem('archify-explainer-style');}catch(e){}
+  function forceLight(){
+    var root=document.documentElement;
+    var light=document.querySelector('[data-theme-choice="light"]');
+    if(light){try{light.click();}catch(e){}}
+    var btn=document.getElementById('btn-theme');
+    var isDark=root.getAttribute('data-theme')==='dark' || (btn && /深色/.test(btn.textContent||''));
+    if(btn && isDark){try{btn.click();}catch(e){}}
+    if(root.getAttribute('data-theme')==='dark'){root.setAttribute('data-theme','light');}
+  }
+  forceLight();
+  setTimeout(forceLight,300);
+  setTimeout(forceLight,1000);
+  var bar=document.getElementById('trip-bar');
+  var show=document.getElementById('trip-bar-show');
+  var hide=document.getElementById('trip-bar-hide');
+  if(bar&&show&&hide){
+    hide.addEventListener('click',function(){bar.classList.add('collapsed');show.hidden=false;});
+    show.addEventListener('click',function(){bar.classList.remove('collapsed');show.hidden=true;});
+  }
+})();
+</script>
+<!-- trip-bar:end --></body>
+</html>
